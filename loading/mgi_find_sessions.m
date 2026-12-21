@@ -3,7 +3,7 @@ function [rows,info] = mgi_find_sessions(condition,cfg,varargin)
 %   rows = mgi_find_sessions('DW',cfg,'Cohort','WT')
 %   rows = mgi_find_sessions('BLS',cfg,'Mouse',{'Pan_11','Pan_12'})
 %   rows = mgi_find_sessions('BLS',cfg,'Session',[1 4],'ExcludeMice',{'Pan_4'})
-%   Cohort is 'all' or a field of the file's cohortDefinitions (WT, TBZ,
+%   Cohort is 'all' or a field of the file's cohortDefinitions (e.g. WT,
 %   D1, D2, CHAT); membership is by global mouse index.
     p = inputParser;
     addParameter(p,'Cohort','all');

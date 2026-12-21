@@ -2,7 +2,7 @@ function [onsets,nFrames] = mgi_event_onsets(session)
 %MGI_EVENT_ONSETS Imaging-frame onsets of the supervised tongue-protrusion bouts of a session.
 %   [onsets,nFrames] = mgi_event_onsets(session)
 %   onsets   behavior.tongueProtrusion.startNeuralFrame of every supervised
-%            bout (voluntary licks in BLL, tongue protrusions in DW and TBZ)
+%            bout (voluntary licks in BLL, tongue protrusions in DW)
 %            that has an imaging frame, in session order
 %   nFrames  imaging frames with behavior time (meta.syncedNeuralFrames);
 %            event analyses use frames 1..nFrames

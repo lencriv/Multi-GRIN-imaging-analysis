@@ -41,12 +41,12 @@ end
 function checkLoading(cfg)
     rows = mgi_find_sessions('BLS',cfg,'Cohort','WT');
     assert(numel(rows) == 7);
-    rows = mgi_find_sessions('DW',cfg,'Cohort','TBZ');
-    assert(isequal({rows.mouse},{'Pan_11','Pan_12','Pan_13','Pan_14'}));
+    rows = mgi_find_sessions('BLS',cfg,'Cohort','CHAT');
+    assert(isequal({rows.mouse},{'Chat_GCAMP_2'}));
     rows = mgi_find_sessions('BLS',cfg,'Cohort','WT','ExcludeMice',{'Pan_4'});
     assert(numel(rows) == 6 && ~any(strcmp({rows.mouse},'Pan_4')));
-    a = mgi_load_session('TBZ','Pan_12',cfg);
-    b = mgi_load_session('TBZ',2,cfg);
+    a = mgi_load_session('DW','Pan_12',cfg);
+    b = mgi_load_session('DW',5,cfg);
     assert(isequal(a.neural.M1.denoised,b.neural.M1.denoised));
     sessions = mgi_load_sessions('BLS',cfg,'Mouse',{'Pan_5','Pan_6'});
     assert(numel(sessions) == 2 && strcmp(sessions{2}.meta.mouse,'Pan_6'));
@@ -61,7 +61,7 @@ function checkLoading(cfg)
 end
 
 function checkSpeed(cfg)
-    session = mgi_load_session('TBZ',1,cfg);
+    session = mgi_load_session('DW','Pan_12',cfg);
     Z = mgi_zscore_activity(session,cfg.regions);
     behavior = mgi_orofacial_speed(session,size(Z{1},2),cfg);
     xy = session.behavior.xy;
@@ -254,19 +254,17 @@ end
 function checkConditionChanges(cfg)
     results = mgi_preprocess_condition_changes(cfg);
     td = results.comparisons(1);
-    tbz = results.comparisons(2);
     assert(~any(strcmp(td.transientRate(1).mouseBefore,'Pan_4')));
     assert(numel(unique(td.transientRate(1).mouseBefore)) == 6);
     assert(isequal(td.inter(1).mice,{'Pan_4','Pan_5','Pan_6','Pan_11','Pan_12','Pan_13','Pan_14'}));
-    assert(isequal(tbz.inter(1).mice,{'Pan_11','Pan_12','Pan_13','Pan_14'}));
     assert(all([td.transientRate.estimate] > 0));
-    assert(min(td.intra(2).difference) < -0.1 && max(tbz.intra(2).difference) > 0.1);
+    assert(min(td.intra(2).difference) < -0.1);
     assert(max(abs(sum([td.transientRate(1).proportionBefore]) - ...
         mean(td.transientRate(1).valuesBefore <= td.transientRate(1).xmax))) < 1e-12);
     change = td.inter(3);
     assert(max(abs(change.difference - mean(change.cdfBefore - change.cdfAfter,1))) < 1e-12);
     files = mgi_plot_condition_changes(fullfile(cfg.paths.preprocessed,'condition_changes.mat'),cfg);
-    assert(numel(files) == 10 && all(cellfun(@(f) exist(f,'file') == 2,files)));
+    assert(numel(files) == 5 && all(cellfun(@(f) exist(f,'file') == 2,files)));
 end
 
 function checkVlTp(cfg)

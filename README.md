@@ -16,7 +16,7 @@ The condition files are not part of the repository. Set `cfg.paths.data` in `con
 cd MGI_imaging_analysis               % repository folder
 mgi_setup();
 baseline = run_baseline();            % BLS: coupling, partial correlations, preference, correlation matrices
-changes  = run_condition_changes();   % Baseline vs TD and TD vs TBZ: transient rates, correlation changes
+changes  = run_condition_changes();   % Baseline vs TD: transient rates, correlation changes
 vltp     = run_vl_tp();               % BLL (VL) and DW (TP): event-aligned activity, epoch AUC
 ```
 
@@ -57,8 +57,8 @@ results/         preprocessed/, statistics/, figures/ (created on first run)
 ```matlab
 cfg = mgi_config();
 index    = mgi_session_index('BLS',cfg);                     % every session in BLS.mat
-rows     = mgi_find_sessions('DW',cfg,'Cohort','WT');         % WT, TBZ, D1, D2, CHAT or 'all'
+rows     = mgi_find_sessions('DW',cfg,'Cohort','WT');         % WT, D1, D2, CHAT or 'all'
 rows     = mgi_find_sessions('BLS',cfg,'Mouse',{'Pan_11'});
 session  = mgi_load_session('BLS','Pan_11',cfg);              % by mouse, condition index or index row
-sessions = mgi_load_sessions('TBZ',cfg,'Cohort','all');
+sessions = mgi_load_sessions('DW',cfg,'Cohort','all');
 ```

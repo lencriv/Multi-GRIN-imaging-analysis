@@ -36,12 +36,8 @@ function files = mgi_plot_transient_rate(comparison,cfg,folder)
             mgi_line_legend(overlay,entries,[0.7 0.92 0.11 0.12],cfg);
         end
         regionText = mgi_tex_color(region,cfg.colors.(region));
-        if strcmp(comparison.rateTitle,'activity')
-            titleText = sprintf('%s neuron activity during %s and %s',regionText, ...
-                mgi_tex_color(nameBefore,colorBefore),mgi_tex_color(nameAfter,colorAfter));
-        else
-            titleText = sprintf('%s neurons',regionText);
-        end
+        titleText = sprintf('%s neuron activity during %s and %s',regionText, ...
+            mgi_tex_color(nameBefore,colorBefore),mgi_tex_color(nameAfter,colorAfter));
         title(ax,titleText,'Interpreter','tex','FontWeight','normal','FontSize',cfg.figures.fontSize + 1.5);
         files = [files, mgi_save_figure(fig,folder,sprintf('%s_transient_rate_%s',comparison.name,region),cfg)];
     end

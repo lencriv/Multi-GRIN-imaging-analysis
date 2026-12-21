@@ -1,8 +1,8 @@
 function results = mgi_preprocess_condition_changes(cfg)
 %MGI_PREPROCESS_CONDITION_CHANGES Transient rates and correlation changes between conditions.
 %   results = mgi_preprocess_condition_changes(cfg)
-%   For each entry of cfg.comparisons (default Baseline -> TD in WT mice and
-%   TD -> TBZ in the TBZ cohort) every session involved is loaded once and
+%   For each entry of cfg.comparisons (default Baseline -> TD in WT mice)
+%   every session involved is loaded once and
 %   reduced to transient rates and pairwise R^2 (mgi_session_features).
 %   results.comparisons(c).transientRate  per region, mgi_transient_rate_comparison
 %   results.comparisons(c).intra          per region, mgi_correlation_change
@@ -23,7 +23,7 @@ function results = mgi_preprocess_condition_changes(cfg)
             'inter',mgi_correlation_change(before,after,'inter',cfg,spec.correlationExcludeMice), ...
             'transientRateExcludeMice',{spec.transientRateExcludeMice}, ...
             'correlationExcludeMice',{spec.correlationExcludeMice}, ...
-            'rateTitle',spec.rateTitle,'changeDescription',spec.changeDescription);
+            'changeDescription',spec.changeDescription);
         if isempty(comparisons), comparisons = entry; else, comparisons(end+1) = entry; end
     end
     results = struct('comparisons',comparisons,'config',cfg);

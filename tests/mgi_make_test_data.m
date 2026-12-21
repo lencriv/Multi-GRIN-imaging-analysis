@@ -1,15 +1,15 @@
 function dataDir = mgi_make_test_data(dataDir,varargin)
-%MGI_MAKE_TEST_DATA Synthetic BLS, DW, TBZ and BLL files in the exported format.
+%MGI_MAKE_TEST_DATA Synthetic BLS, DW and BLL files in the exported format.
 %   dataDir = mgi_make_test_data(dataDir,'Frames',4000)
-%   Seven WT mice (global indices 1-7, TBZ cohort 4-7) plus one D1 and one
-%   CHAT mouse at baseline and in BLL. Planted structure: VLT neurons follow
-%   orofacial speed most strongly, DMS neurons share a strong common signal,
-%   M1 neurons follow VLT activity more than DMS activity, and in TD
-%   transient rates rise while DMS and DMS-VLT correlations fall (restored
-%   by TBZ). Supervised tongue-protrusion bouts are added to BLL (voluntary
-%   licks), DW and TBZ; DMS neurons respond before tongue-protrusion onset
-%   and after voluntary-lick onset. One BLL session has fewer acquisition
-%   locations than imaging frames.
+%   Seven WT mice (global indices 1-7) plus one D1 and one CHAT mouse at
+%   baseline and in BLL. Planted structure: VLT neurons follow orofacial
+%   speed most strongly, DMS neurons share a strong common signal, M1
+%   neurons follow VLT activity more than DMS activity, and in TD transient
+%   rates rise while DMS and DMS-VLT correlations fall. Supervised
+%   tongue-protrusion bouts are added to BLL (voluntary licks) and DW; DMS
+%   neurons respond before tongue-protrusion onset and after voluntary-lick
+%   onset. One BLL session has fewer acquisition locations than imaging
+%   frames, and one DW behavior video (Pan_12) runs past the imaging.
     p = inputParser;
     addParameter(p,'Frames',4000);
     addParameter(p,'Neurons',[24 14 12]);
@@ -19,12 +19,11 @@ function dataDir = mgi_make_test_data(dataDir,varargin)
     if exist(dataDir,'dir') ~= 7, mkdir(dataDir); end
     rng(o.Seed,'twister');
     mice = {'Pan_4','Pan_5','Pan_6','Pan_11','Pan_12','Pan_13','Pan_14','Chat_GCAMP_2','D1_GCAMP_1'};
-    cohorts = struct('D1',9,'D2',10,'CHAT',8,'TBZ',[4 5 6 7],'WT',1:7);
+    cohorts = struct('D1',9,'D2',10,'CHAT',8,'WT',1:7);
     tp = [-1 -1.5 0.5];
     vl = [1 2 1];
     writeCondition(dataDir,'BLS',1:9,mice,cohorts,o,struct('rate',1,'dms',0.8,'link',0.6,'latency',[]));
     writeCondition(dataDir,'DW',1:7,mice,cohorts,o,struct('rate',1.4,'dms',0.35,'link',0.25,'latency',tp));
-    writeCondition(dataDir,'TBZ',4:7,mice,cohorts,o,struct('rate',1.2,'dms',0.7,'link',0.55,'latency',tp));
     writeCondition(dataDir,'BLL',1:9,mice,cohorts,o,struct('rate',1,'dms',0.8,'link',0.6,'latency',vl));
 end
 
@@ -38,13 +37,12 @@ function writeCondition(dataDir,condition,ids,mice,cohorts,o,state)
     cellTypes = {'not cell-type targeted','D1-MSN','D2-MSN','CIN'};
     for k = 1:numel(ids)
         id = ids(k);
-        conditionIndex = k;
-        if ~strcmp(condition,'TBZ'), conditionIndex = id; end
+        conditionIndex = id;
         member = cellfun(@(n) ismember(id,cohorts.(n)),names);
         cohort = names{find(member,1)};
         cellType = cellTypes{find(member,1)};
         neurons = o.Neurons + mod(id,3);
-        options = struct('longVideo',strcmp(condition,'TBZ'),'spout',strcmp(condition,'BLL'), ...
+        options = struct('longVideo',strcmp(condition,'DW') && id == 5,'spout',strcmp(condition,'BLL'), ...
             'synced',o.Frames);
         if strcmp(condition,'BLL') && id == 3, options.synced = o.Frames - 300; end
         session = makeSession(o.Frames,neurons,state,options);
