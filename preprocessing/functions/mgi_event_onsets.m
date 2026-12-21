@@ -3,7 +3,7 @@ function [onsets,nFrames] = mgi_event_onsets(session)
 %   [onsets,nFrames] = mgi_event_onsets(session)
 %   onsets   behavior.tongueProtrusion.startNeuralFrame of every supervised
 %            bout (voluntary licks in BLL, tongue protrusions in DW)
-%            that has an imaging frame, in session order
+%            that starts within imaging frames 1..nFrames, in session order
 %   nFrames  imaging frames with behavior time (meta.syncedNeuralFrames);
 %            event analyses use frames 1..nFrames
     if ~isfield(session.behavior,'tongueProtrusion')

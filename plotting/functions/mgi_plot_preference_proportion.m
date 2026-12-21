@@ -1,6 +1,6 @@
 function files = mgi_plot_preference_proportion(baseline,cfg,folder)
 %MGI_PLOT_PREFERENCE_PROPORTION Proportion of neurons with a significant single-region preference.
-%   Bars are grouped by source region (bottom labels) and colored by the
+%   Bars are grouped by seed region (bottom labels) and colored by the
 %   preferred target region; proportions are of all analyzed neurons.
     regions = cfg.regions;
     groups = cfg.figures.preferenceBars;

@@ -1,5 +1,5 @@
 function Z = mgi_zscore_activity(session,regions)
-%MGI_ZSCORE_ACTIVITY z-scored denoised activity per region (neurons x frames).
+%MGI_ZSCORE_ACTIVITY Z-scored denoised activity per region (neurons x frames).
 %   Z = mgi_zscore_activity(session,{'M1','DMS','VLT'})
 %   Each neuron's CNMF-E denoised trace is z-scored over the session;
 %   constant traces become zero.

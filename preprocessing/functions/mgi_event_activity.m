@@ -17,7 +17,7 @@ function out = mgi_event_activity(Z,onsets,frameRate,cfg)
 %                    pre / post AUC of one draw chosen at random among the
 %                    finite draws of the neuron's event-shift null
 %                    (mgi_event_shift_null: the whole onset train shifted
-%                    circularly by >= minShiftSeconds, shuffles draws)
+%                    circularly by >= minShiftSeconds, cfg.events.shuffles draws)
 %   out.control      mean of controlPre and controlPost
 %   Random numbers come from the global stream: the null lags, then one
 %   draw per neuron.

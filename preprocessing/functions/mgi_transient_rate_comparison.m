@@ -4,8 +4,9 @@ function out = mgi_transient_rate_comparison(before,after,cfg,excludeMice)
 %   before/after are mgi_session_features arrays. Per region: neurons with
 %   >= cfg.transientRate.minEvents events; linear mixed-effects model
 %   rate ~ condition + (1|mouse); design-effect corrected s.e.m.;
-%   histogram proportions on 0..97.5th percentile of the pooled rates
-%   (proportions of all neurons of the condition).
+%   histogram proportions from 0 to the cfg.transientRate.xLimitPercentile
+%   percentile of the pooled rates, as fractions of all analyzed neurons of
+%   the condition (neurons above the limit are counted but not binned).
     o = cfg.transientRate;
     before = before(~ismember({before.mouse},excludeMice));
     after = after(~ismember({after.mouse},excludeMice));

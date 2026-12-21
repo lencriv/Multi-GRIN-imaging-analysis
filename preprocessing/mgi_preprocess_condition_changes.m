@@ -1,9 +1,9 @@
 function results = mgi_preprocess_condition_changes(cfg)
 %MGI_PREPROCESS_CONDITION_CHANGES Transient rates and correlation changes between conditions.
 %   results = mgi_preprocess_condition_changes(cfg)
-%   For each entry of cfg.comparisons (default Baseline -> TD in WT mice)
-%   every session involved is loaded once and
-%   reduced to transient rates and pairwise R^2 (mgi_session_features).
+%   For each entry of cfg.comparisons (default Baseline -> TD in WT mice),
+%   every session involved is loaded once and reduced to transient rates
+%   and pairwise R^2 (mgi_session_features).
 %   results.comparisons(c).transientRate  per region, mgi_transient_rate_comparison
 %   results.comparisons(c).intra          per region, mgi_correlation_change
 %   results.comparisons(c).inter          per region pair, mgi_correlation_change

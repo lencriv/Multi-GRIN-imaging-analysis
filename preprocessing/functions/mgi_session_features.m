@@ -5,8 +5,8 @@ function features = mgi_session_features(session,cfg)
 %                                 recorded neuron (mgi_transient_rate)
 %   features.intra{r}             R^2 of every unique within-region pair
 %   features.inter{p}             R^2 of every pair across cfg.regionPairs(p,:)
-%   Correlations use z-scored activity on frames with valid orofacial
-%   speed (mgi_session_inputs).
+%   Correlations use standardized activity on the frames with valid
+%   orofacial speed and finite activity in every region (mgi_session_inputs).
     inputs = mgi_session_inputs(session,cfg);
     nR = numel(cfg.regions);
     nP = size(cfg.regionPairs,1);

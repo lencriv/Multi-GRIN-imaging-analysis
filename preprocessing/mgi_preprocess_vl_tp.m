@@ -7,9 +7,9 @@ function results = mgi_preprocess_vl_tp(cfg)
 %   onsets are the imaging frames of the bout starts (mgi_event_onsets).
 %   For every session, region and condition (mgi_event_activity):
 %   z-scored activity averaged over events from -15 to +15 s, pre-
-%   (-3 to 0 s) and post-movement (0 to +3 s) epoch AUC, and the
-%   event-shift control. Neurons are pooled across mice within each region
-%   (mgi_event_summary).
+%   (-3 to 0 s) and post-movement (0 to +3 s) epoch AUC (cfg.events
+%   defaults), and the event-shift control. Neurons are pooled across
+%   mice within each region (mgi_event_summary).
 %   results.regions(r)  one element per region of cfg.regions
 %   results.sessions    supervised bouts, analyzed events and frames per session
 %   Saves <preprocessed>/vl_tp.mat and statistics tables.

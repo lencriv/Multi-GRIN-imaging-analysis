@@ -1,6 +1,6 @@
 # MGI imaging analysis
 
-MATLAB code for the multi-GRIN imaging (M1, DMS, VLT) analyses 
+MATLAB code for the multi-GRIN imaging (M1, DMS, VLT) analyses of baseline sessions (BLS), of the Baseline → TD comparison (BLS vs DW), and of activity around voluntary licks (VL, BLL) and tongue protrusions (TP, DW). It reads the condition files `BLS.mat`, `DW.mat` and `BLL.mat` written by `MGI_data_export`.
 
 ## Requirements
 
@@ -8,19 +8,19 @@ MATLAB R2019b or later with the Statistics and Machine Learning Toolbox (`linkag
 
 ## Data
 
-The condition files are not part of the repository. Set `cfg.paths.data` in `config/mgi_config.m` to the folder that holds them, or pass it at run time (see below). Results are written to `results/` inside the repository
+The condition files are not part of the repository. Set `cfg.paths.data` in `config/mgi_config.m` to the folder that holds them, or pass it at run time (see below). Results are written to `results/` inside the repository.
 
 ## Run
 
 ```matlab
 cd MGI_imaging_analysis               % repository folder
 mgi_setup();
-baseline = run_baseline();            % BLS: coupling, partial correlations, preference, correlation matrices
+baseline = run_baseline();            % BLS: movement coupling, partial correlations, preference, correlation matrices
 changes  = run_condition_changes();   % Baseline vs TD: transient rates, correlation changes
 vltp     = run_vl_tp();               % BLL (VL) and DW (TP): event-aligned activity, epoch AUC
 ```
 
-Each run function loads the data, preprocesses it, saves the preprocessed results and statistics, and draws the figures. 
+Each run function loads the data, preprocesses it, saves the preprocessed results and statistics, and draws the figures. Preprocessing and plotting can also be run separately:
 
 ```matlab
 cfg = mgi_config();
