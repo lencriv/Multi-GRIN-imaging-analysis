@@ -7,7 +7,7 @@ function [onsets,nFrames] = mgi_event_onsets(session)
 %   nFrames  imaging frames with behavior time (meta.syncedNeuralFrames);
 %            event analyses use frames 1..nFrames
     if ~isfield(session.behavior,'tongueProtrusion')
-        error('MGI:tongueProtrusion','%s %s has no behavior.tongueProtrusion; export it with the current MGI_data_export.', ...
+        error('MGI:tongueProtrusion','%s %s has no behavior.tongueProtrusion (supervised tongue-protrusion bouts written by MGI_data_export).', ...
             session.meta.condition,session.meta.mouse);
     end
     nFrames = double(session.meta.neuralFrames);

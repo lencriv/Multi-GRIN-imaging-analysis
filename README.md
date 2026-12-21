@@ -13,7 +13,7 @@ The condition files are not part of the repository. Set `cfg.paths.data` in `con
 ## Run
 
 ```matlab
-cd MGI_imaging_analysis               % repository folder
+cd Multi-GRIN-imaging-analysis        % repository folder
 mgi_setup();
 baseline = run_baseline();            % BLS: movement coupling, partial correlations, preference, correlation matrices
 changes  = run_condition_changes();   % Baseline vs TD: transient rates, correlation changes
